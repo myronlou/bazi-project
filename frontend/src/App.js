@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { getChart, inBrowser, loadTimezones } from './chartClient';
 import { Alert, Autocomplete, Button, CircularProgress, MenuItem, TextField, ThemeProvider, createTheme } from '@mui/material';
+import BirthDateField, { birthDateISO, displayDate } from './BirthDateField';
 import Chart from './Chart';
 import './App.css';
 
@@ -54,11 +55,16 @@ const theme = createTheme({
 });
 
 function BirthForm({ birth, onResult, onCancel }) {
-  const [form, setForm] = useState(birth || { date: '', time: '12:00', gender: 'male', timezone: 'Asia/Hong_Kong' });
+  const [form, setForm] = useState(() => birth
+    ? { ...birth, date: displayDate(birth.date) }
+    : { date: '', time: '12:00', gender: 'male', timezone: 'Asia/Hong_Kong' });
+  const dateInput = useRef(null);
+  const [dateError, setDateError] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [offsets, setOffsets] = useState(null);
   const update = (key, value) => {
+    if (key === 'date') setDateError(false);
     setError(null);
     setOffsets(null);
     setForm({ ...form, [key]: value, occurrence: undefined });
@@ -69,11 +75,17 @@ function BirthForm({ birth, onResult, onCancel }) {
 
   const handleSubmit = async e => {
     e.preventDefault();
+    const birthdate = birthDateISO(form.date);
+    if (!birthdate) {
+      setDateError(true);
+      dateInput.current.focus();
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
       const data = await getChart({
-        birthdate: form.date, birthtime: form.time, gender: form.gender, timezone: form.timezone, occurrence: form.occurrence
+        birthdate, birthtime: form.time, gender: form.gender, timezone: form.timezone, occurrence: form.occurrence
       });
       if (data.success) onResult(data);
       else {
@@ -97,8 +109,8 @@ function BirthForm({ birth, onResult, onCancel }) {
         {birth && <Button type="button" onClick={onCancel} disabled={loading}>取消修改</Button>}
       </div>
       <div className="birth-fields">
-        <TextField label="出生日期（公曆）" type="date" required InputLabelProps={{ shrink: true }}
-          inputProps={{ min: '1890-01-01' }} {...field('date')} />
+        <BirthDateField value={form.date} onChange={value => update('date', value)}
+          inputRef={dateInput} error={dateError} />
         <TextField label="出生時間" type="time" required InputLabelProps={{ shrink: true }} {...field('time')} />
         <TextField label="性別" select {...field('gender')}>
           <MenuItem value="male">男</MenuItem>
@@ -204,7 +216,7 @@ function App() {
           <div>
             <h1 ref={heading} tabIndex={-1}>{showReading ? '我的八字解讀' : '八字性格與運勢'}</h1>
             {showReading ? (
-              <p>{birth.date}　{birth.time} · {zoneName(birth.timezone)}{birth.occurrence && birth.offset && '（UTC' + birth.offset + '）'} · {birth.gender === 'male' ? '男' : '女'}</p>
+              <p>{displayDate(birth.date)}　{birth.time} · {zoneName(birth.timezone)}{birth.occurrence && birth.offset && '（UTC' + birth.offset + '）'} · {birth.gender === 'male' ? '男' : '女'}</p>
             ) : (
               <p>看看你怎樣做決定、和人相處，還有今明兩年和往後十年的機會。</p>
             )}

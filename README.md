@@ -35,11 +35,11 @@ Open **[http://localhost:3000](http://localhost:3000)**. Leave the terminal open
 
 ## Try a chart
 
-Use this fictional example to check the setup without entering anyone’s personal information.
+Use this fictional example to check the setup without entering anyone’s personal information. Enter the date as **DD/MM/YYYY** or use the calendar.
 
 | 出生日期（公曆） · Date | 出生時間 · Time | 性別 · Sex | 出生地時區 · Time zone |
 | --- | --- | --- | --- |
-| 1993-04-16 | 12:00 | 男 | 香港時間 · Asia/Hong_Kong |
+| 16/04/1993 | 12:00 | 男 | 香港時間 · Asia/Hong_Kong |
 
 1. Select **查看我的解讀**. The **八字命盤** panel opens automatically. From left to right the natal columns show **丙午 · 丁卯 · 丙辰 · 癸酉** (hour, day, month, year). The two period columns depend on when you run the app.
 2. Below the chart, **你的日主屬火** explains why the day stem 丁 gives this example its starting element, fire. The branch 卯 below it belongs to wood. Colors identify the elements of stems, branches and hidden stems in all six columns. The separate 大運表 and 流年表 stay neutral.

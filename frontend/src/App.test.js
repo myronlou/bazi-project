@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import axios from 'axios';
 import moment from '../../backend/node_modules/moment-timezone';
 import { calculateBazi } from '../../backend/server';
@@ -21,7 +22,7 @@ test('chart opens after calculation, personal context stays local, evidence open
   checkAttribution();
   expect(screen.queryByText('八字命盤')).not.toBeInTheDocument();
   expect(screen.queryByText('個人解讀')).not.toBeInTheDocument();
-  fireEvent.change(screen.getByLabelText(/出生日期/), { target: { value: '1991-01-19' } });
+  fireEvent.change(screen.getByLabelText(/出生日期/), { target: { value: '19/01/1991' } });
   fireEvent.change(screen.getByLabelText(/出生時間/), { target: { value: '20:24' } });
   fireEvent.click(screen.getByRole('button', { name: '查看我的解讀' }));
   const portrait = await screen.findByRole('heading', { name: '我是怎樣的人？' });
@@ -75,5 +76,64 @@ test('chart opens after calculation, personal context stays local, evidence open
   fireEvent.click(screen.getByRole('button', { name: '清除近況' }));
   expect(year.textContent).toEqual(original);
   expect(axios.post).toHaveBeenCalledTimes(1);
+  expect(axios.post).toHaveBeenCalledWith('/api/bazi', expect.objectContaining({ birthdate: '1991-01-19' }));
+  expect(screen.getByText(/19\/01\/1991.*20:24/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: '修改資料' }));
+  expect(screen.getByLabelText(/出生日期/)).toHaveValue('19/01/1991');
   scroll.mockRestore();
+});
+
+test.each([
+  ['05041993', '05/04/1993', '1993-04-05'],
+  ['04/05/1993', '04/05/1993', '1993-05-04'],
+  ['5/4/1993', '05/04/1993', '1993-04-05'],
+  ['29/02/2000', '29/02/2000', '2000-02-29'],
+  ['01/01/1890', '01/01/1890', '1890-01-01']
+])('interprets %s day first and sends the exact local date', async (entry, display, iso) => {
+  axios.post.mockResolvedValueOnce({ data: { success: false, message: '測試完成' } });
+  render(<App />);
+  const input = screen.getByLabelText(/出生日期/);
+  expect(input).toHaveAttribute('placeholder', 'DD/MM/YYYY');
+  userEvent.type(input, entry);
+  userEvent.tab();
+  expect(input).toHaveValue(display);
+  fireEvent.click(screen.getByRole('button', { name: '查看我的解讀' }));
+  expect(await screen.findByText('測試完成')).toBeInTheDocument();
+  expect(axios.post).toHaveBeenCalledWith('/api/bazi', expect.objectContaining({ birthdate: iso }));
+});
+
+test('rejects invalid, incomplete and month-first dates and resets the error on correction', () => {
+  render(<App />);
+  const input = screen.getByLabelText(/出生日期/);
+  for (const value of ['31/04/1993', '29/02/1900', '04/16/1993', '31/12/1889', '00/01/1993', '05/04/93']) {
+    fireEvent.change(input, { target: { value } });
+    fireEvent.click(screen.getByRole('button', { name: '查看我的解讀' }));
+    expect(input).toHaveFocus();
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByText(/請按日／月／年/)).toBeVisible();
+  }
+  expect(axios.post).not.toHaveBeenCalled();
+  fireEvent.change(input, { target: { value: '16/04/1993' } });
+  expect(input).toHaveAttribute('aria-invalid', 'false');
+});
+
+test('the calendar opens on the typed date and its selection returns to day-first text', () => {
+  const original = HTMLInputElement.prototype.showPicker;
+  const showPicker = jest.fn(function () {
+    expect(this.type).toBe('date');
+    expect(this.value).toBe('1993-04-05');
+    fireEvent.change(this, { target: { value: '1993-05-04' } });
+  });
+  HTMLInputElement.prototype.showPicker = showPicker;
+  try {
+    render(<App />);
+    const input = screen.getByLabelText(/出生日期/);
+    fireEvent.change(input, { target: { value: '05/04/1993' } });
+    fireEvent.click(screen.getByRole('button', { name: '開啟日曆' }));
+    expect(showPicker).toHaveBeenCalledTimes(1);
+    expect(input).toHaveValue('04/05/1993');
+  } finally {
+    if (original) HTMLInputElement.prototype.showPicker = original;
+    else delete HTMLInputElement.prototype.showPicker;
+  }
 });

@@ -57,6 +57,21 @@ body {
 .birth-fields .MuiFormControl-fullWidth { margin-bottom: 0; }
 .birth-form .submit { width: 100%; font-size: 17px; padding: 12px 22px; gap: 8px; letter-spacing: .08em; }
 .birth-form .MuiInputBase-root { background: white; }
+.birth-form .birth-date input::placeholder { color: var(--muted); opacity: 1; }
+.birth-form .birth-calendar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  min-width: 0;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+/* iOS Safari needs a direct tap on the native date control. Limit it to the icon. */
+@supports (-webkit-touch-callout: none) {
+  .birth-form .birth-calendar { z-index: 1; pointer-events: auto; }
+}
 .birth-form .MuiAlert-root, .page > .MuiAlert-root { margin-bottom: var(--gap); }
 .page table { border-spacing: 0; width: 100%; line-height: 1.6; }
 .page details { border-top: 1px solid var(--line); }
