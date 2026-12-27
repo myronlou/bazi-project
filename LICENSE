@@ -1,0 +1,44 @@
+BaZi Project · 八字性格與運勢
+Copyright © 2025–2026 @myronlou
+
+The following licenses cover different parts of this project. When you
+distribute a copy that includes both, follow both licenses.
+
+1. Software — MIT
+
+The original program code, calculation and selection logic, styles, tests
+and scripts are licensed under the MIT License in LICENSES/MIT.txt.
+Keep the copyright and permission notices in copies or substantial
+portions of the software.
+
+2. Original writing and documentation — CC BY 4.0
+
+@myronlou licenses the original copyrightable website copy, explanations,
+reading templates and their wording as displayed in a report, documentation
+and original screenshots under Creative Commons Attribution 4.0 International.
+This includes original prose embedded as strings in the source code.
+
+When sharing this material or adaptations, including commercially, credit
+@myronlou, identify the project, link to the source and license where
+reasonably practicable, and indicate any changes. Retain supplied notices
+and previous change indications as required by the license. Do not imply
+endorsement.
+
+Suggested credit
+
+  “BaZi Project · 八字性格與運勢” by @myronlou
+  https://github.com/myronlou/bazi-project
+  CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+For an adaptation, add a brief description of your changes.
+
+The full terms are in LICENSES/CC-BY-4.0.txt and at
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+3. Scope
+
+These grants apply only to material the author has the right to license.
+Third-party material and dependencies retain their own terms. This notice
+claims no rights over personal inputs, bare facts, traditional BaZi concepts,
+methods or public-domain material. Copyright exceptions and limitations
+remain available. Earlier releases retain their original license grants.

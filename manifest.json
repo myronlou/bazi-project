@@ -1,0 +1,8 @@
+{
+  "short_name": "八字命盤",
+  "name": "八字性格與運勢",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff"
+}
