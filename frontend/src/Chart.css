@@ -20,22 +20,20 @@
 .chart .section-title a { font-size: 14px; padding: 4px 0; }
 .page .chart p { margin: 8px 0 0; }
 
-/* Reserve the brighter shades for the large natal characters. */
-.chart [data-element="木"] { --small: #008133; --large: #008e31; }
-.chart [data-element="火"] { --small: #de091b; --large: #ec1018; }
-.chart [data-element="土"] { --small: #913607; --large: #9a410f; }
-.chart [data-element="金"] { --small: #936800; --large: #ae7e00; }
-.chart [data-element="水"] { --small: #005dee; --large: #0063fa; }
-.element-key [data-element], .hidden-row [data-natal] [data-element] { color: var(--small); font-weight: 700; }
-.characters [data-natal] [data-element] { color: var(--large); }
-.page .element-key { border: 0; font-size: 14px; color: var(--muted); margin-top: 8px; }
-.page .element-key summary { padding-block: 4px; color: inherit; font-weight: 400; }
-.element-key summary b { margin-left: 14px; font-size: 16px; }
-.element-key[open] summary b { display: none; }
-.page .element-key table { max-width: 510px; color: var(--ink); text-align: center; }
-.element-key :is(th, td) { padding: 3px 0; }
-.element-key th:first-child { text-align: left; font-weight: 500; }
-.element-key[open] { margin-bottom: 14px; }
+/* Only the six-column chart and the day element use these colors. */
+:is(.pillars, .day-element) [data-element="木"] { --small: #008133; --large: #008e31; }
+:is(.pillars, .day-element) [data-element="火"] { --small: #de091b; --large: #ec1018; }
+:is(.pillars, .day-element) [data-element="土"] { --small: #913607; --large: #9a410f; }
+:is(.pillars, .day-element) [data-element="金"] { --small: #936800; --large: #ae7e00; }
+:is(.pillars, .day-element) [data-element="水"] { --small: #005dee; --large: #0063fa; }
+.pillars .characters [data-element] { color: var(--large); }
+.pillars .hidden-row [data-element], .day-element [data-element] { color: var(--small); font-weight: 700; }
+
+.day-element { margin: 16px 0 10px; }
+.page .day-element h3 { font-size: 19px; }
+.day-element strong { font-size: 1.2em; margin-left: .12em; }
+.page .day-element p { font-size: 15px; line-height: 1.7; margin-top: 4px; }
+.day-element .day-branch { display: inline-block; }
 
 .table-scroll { overflow-x: auto; }
 .pillars { min-width: 410px; table-layout: fixed; text-align: center; }
@@ -136,6 +134,7 @@
   .pillars :is(th, td) + :is(th, td) { border-left: 1px solid var(--line); }
 }
 @media (max-width: 365px) {
+  .page .day-element p { font-size: 14px; }
   .period-grid .period-god { display: none; }
   .all-years { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .all-years button > span:first-child { flex-basis: auto; }

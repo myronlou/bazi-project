@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import moment from '../../backend/node_modules/moment-timezone';
 import { calculateBazi } from '../../backend/server';
 import Chart from './Chart';
-import { element, elements } from './fiveElements';
+import { element, elements, elementLink } from './fiveElements';
 import { cycleAt } from './timing';
 
 const local = stamp => moment.tz(stamp, 'Asia/Hong_Kong');
@@ -32,7 +32,7 @@ function checkCharacters(container, text) {
   });
 }
 
-test('all columns retain labels but only the four natal columns opt into colour', () => {
+test('all six columns label the stems, branches and individual hidden stems', () => {
   render(<Chart result={result} />);
   const table = within(screen.getByRole('region', { name: '四柱與歲運' }));
   const columns = ['時柱', '日柱', '月柱', '年柱'].map(name => ({
@@ -44,17 +44,48 @@ test('all columns retain labels but only the four natal columns opt into colour'
   const branches = row(/^地支/);
   const hidden = row(/^藏干/);
   columns.forEach(({ pillar, fuXing }, i) => {
-    for (const cell of [stems[i], branches[i], hidden[i]]) {
-      expect(cell.hasAttribute('data-natal')).toBe(i < 4);
-    }
     checkCharacters(stems[i], pillar[0]);
     checkCharacters(branches[i], pillar[1]);
     checkCharacters(hidden[i], fuXing.map(h => h.stem).join(''));
   });
-  fireEvent.click(screen.getByText('五行對照'));
-  const guide = screen.getByRole('table', { name: '天干地支五行對照' });
-  expect(guide).toHaveTextContent('木火土金水');
-  expect(guide).toHaveTextContent('辰戌丑未');
+  expect(screen.getAllByRole('table')).toHaveLength(1);
+  expect(screen.queryByText('五行對照')).not.toBeInTheDocument();
+  const title = screen.getByRole('heading', { name: /你的日主屬/ });
+  expect(title).toHaveTextContent('你的日主屬火');
+  expect(screen.getByText('火')).toHaveAttribute('data-element', '火');
+  const text = screen.getByText(/解讀的起點/);
+  expect(text).toHaveTextContent('日柱的天干「丁」代表你，是解讀的起點。地支「卯」屬木，兩者的關係是「木生火」。');
+  fireEvent.click(within(screen.getByRole('group', { name: '選擇大運以查看流年' })).getAllByRole('button')[0]);
+  fireEvent.click(within(screen.getByRole('group', { name: '選擇流年' })).getAllByRole('button')[1]);
+  expect(title).toHaveTextContent('你的日主屬火');
+  expect(text).toHaveTextContent('木生火');
+});
+
+test('the day stem controls the heading for all ten stems, including same-element days', () => {
+  const { rerender } = render(<Chart result={result} />);
+  const birth = local('1993-04-16 12:00');
+  const seen = new Set();
+  for (let i = 0; i < 10; i++) {
+    const chart = calculateBazi(birth.clone().add(i, 'days'), 'female', local('2026-06-22'));
+    const [stem, branch] = chart.pillars.日柱;
+    seen.add(stem);
+    rerender(<Chart result={chart} />);
+    expect(screen.getByRole('heading', { name: /你的日主屬/ })).toHaveTextContent('你的日主屬' + element(stem));
+    const text = screen.getByText(/代表你/);
+    expect(text).toHaveTextContent('天干「' + stem + '」');
+    expect(text).toHaveTextContent('地支「' + branch + '」');
+    const same = element(stem) === element(branch);
+    expect(text).toHaveTextContent(same ? '也屬' + element(stem) : '兩者的關係是');
+  }
+  expect(seen.size).toBe(10);
+});
+
+test('the explanation preserves the direction of all generating and controlling pairs', () => {
+  for (const link of ['木生火', '火生土', '土生金', '金生水', '水生木', '木剋土', '土剋水', '水剋火', '火剋金', '金剋木']) {
+    expect(elementLink(link[0], link[2])).toBe(link);
+    expect(elementLink(link[2], link[0])).toBe(link);
+  }
+  for (const name of elements) expect(elementLink(name, name)).toBeNull();
 });
 
 test('an empty pre-cycle column stays neutral, and period buttons label both characters', () => {

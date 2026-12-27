@@ -12,7 +12,7 @@ No installation or sign-in is needed. Your browser calculates the chart on your 
 
 </div>
 
-![A sample BaZi chart with four color-coded natal pillars, hidden stems and two uncolored period columns](docs/chart.png)
+![A sample chart with all six columns colored by element, followed by an explanation of the fire day stem 丁](docs/chart.png)
 
 The chart opens with the four birth pillars beside the current ten-year cycle (大運) and year (流年). Jump to **個人解讀** for practical examples of how someone might make decisions, work with others and respond to pressure. Expand **為甚麼這樣解讀？** to see which parts of the chart informed a reading and what could change it.
 
@@ -42,7 +42,7 @@ Use this fictional example to check the setup without entering anyone’s person
 | 1993-04-16 | 12:00 | 男 | 香港時間 · Asia/Hong_Kong |
 
 1. Select **查看我的解讀**. The **八字命盤** panel opens automatically. From left to right the natal columns show **丙午 · 丁卯 · 丙辰 · 癸酉** (hour, day, month, year). The two period columns depend on when you run the app.
-2. Open **五行對照** to check the color key. Colors identify the elements of the natal stems, branches and hidden stems. They carry no rating of strength or luck.
+2. Below the chart, **你的日主屬火** explains why the day stem 丁 gives this example its starting element, fire. The branch 卯 below it belongs to wood. Colors identify the elements of stems, branches and hidden stems in all six columns. The separate 大運表 and 流年表 stay neutral.
 3. Select **直接看解讀** for strengths, opportunities, cautions and a next step. Explore this year, next year and the two ten-year cycles. Use **修改資料** to try another time or place.
 
 <details>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { cycleAt, instant } from './timing';
-import { element, elementGroups } from './fiveElements';
+import { element, elementLink } from './fiveElements';
 import './Chart.css';
 
 const elementLabel = char => element(char) ? `${char}屬${element(char)}` : char;
@@ -13,33 +13,23 @@ function GanZhi({ text }) {
   });
 }
 
-function ElementKey() {
+function DayElement({ pillar }) {
+  const [stem, branch] = pillar;
+  const day = element(stem);
+  const base = element(branch);
+  const link = elementLink(day, base);
+
   return (
-    <details className="element-key">
-      <summary>
-        五行對照
-        {elementGroups.map(({ name }) => <b key={name} aria-hidden="true" data-element={name}>{name}</b>)}
-      </summary>
-      <table aria-label="天干地支五行對照">
-        <thead>
-          <tr>
-            <th scope="col">五行</th>
-            {elementGroups.map(({ name }) => <th key={name} scope="col" data-element={name}>{name}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">天干</th>
-            {elementGroups.map(({ name, stems }) => <td key={name} data-element={name}>{stems}</td>)}
-          </tr>
-          <tr>
-            <th scope="row">地支</th>
-            {elementGroups.map(({ name, branches }) => <td key={name} data-element={name}>{branches}</td>)}
-          </tr>
-        </tbody>
-      </table>
-      <p>只為本命四柱標色。地支按本氣，藏干各按自己的五行。顏色不代表吉凶、強弱或合化。</p>
-    </details>
+    <div className="day-element">
+      <h3>你的日主屬<strong data-element={day}>{day}</strong></h3>
+      <p>
+        日柱的天干「<GanZhi text={stem} />」代表你，是解讀的起點。
+        <span className="day-branch">
+          地支「<GanZhi text={branch} />」
+          {link ? `屬${base}，兩者的關係是「${link}」。` : `也屬${day}，所以兩個字的顏色相同。`}
+        </span>
+      </p>
+    </div>
   );
 }
 
@@ -54,7 +44,7 @@ function Chart({ result, showReadingLink }) {
   const current = cycleAt(daYun, instant(result, 'asOf'));
   const annual = outlook[0];
   const columns = ['時柱', '日柱', '月柱', '年柱'].map(name => ({
-    name, natal: true, pillar: pillars[name], tenGod: shishen[name], fuXing: shishenDetail[name].branch
+    name, pillar: pillars[name], tenGod: shishen[name], fuXing: shishenDetail[name].branch
   }));
   columns.push({ name: '當前大運', ...current }, { name: '當前流年', ...annual });
 
@@ -80,17 +70,17 @@ function Chart({ result, showReadingLink }) {
             {['天干', '地支'].map((label, index) => (
               <tr className="characters" key={label}>
                 <th scope="row">{label}</th>
-                {columns.map(c => <td key={c.name} data-natal={c.natal}><GanZhi text={c.pillar?.[index]} /></td>)}
+                {columns.map(c => <td key={c.name}><GanZhi text={c.pillar?.[index]} /></td>)}
               </tr>
             ))}
             <tr className="hidden-row">
               <th scope="row">藏干</th>
-              {columns.map(c => <td key={c.name} data-natal={c.natal}><HiddenStems values={c.fuXing} /></td>)}
+              {columns.map(c => <td key={c.name}><HiddenStems values={c.fuXing} /></td>)}
             </tr>
           </tbody>
         </table>
       </div>
-      <ElementKey />
+      <DayElement pillar={pillars.日柱} />
       <p className="muted fine">藏干首行為本氣 · 排盤時刻 {result.asOf} · {annual.start} 立春換年</p>
       <CycleTables result={result} current={current} />
     </section>

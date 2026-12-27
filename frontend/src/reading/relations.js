@@ -1,12 +1,7 @@
-import { element, elements } from '../fiveElements';
-export { element, elements };
+import { element, elements, elementLink, relativeTo } from '../fiveElements';
+export { element, elements, relativeTo };
 
 // 第七至九章。每一對只記一次，保留同時存在的關係與原來的藏干。
-export function relativeTo(day, other) {
-  const offset = (elements.indexOf(other) - elements.indexOf(day) + 5) % 5;
-  return ['比劫', '食傷', '財星', '官殺', '印星'][offset];
-}
-
 export const seasonalElement = { 春: '木', 夏: '火', 秋: '金', 冬: '水' };
 const stemUnions = { 甲己: '土', 乙庚: '金', 丙辛: '水', 丁壬: '木', 戊癸: '火' };
 const stemClashes = {
@@ -39,14 +34,7 @@ function match(table, a, b) {
 
 function stemLink(a, b) {
   const first = element(a);
-  const second = element(b);
-  switch (relativeTo(first, second)) {
-    case '食傷': return a + '生' + b;
-    case '財星': return a + '剋' + b;
-    case '官殺': return b + '剋' + a;
-    case '印星': return b + '生' + a;
-    default: return a === b ? '天干同為' + a : a + b + '同屬' + first;
-  }
+  return elementLink(first, element(b), a, b) || (a === b ? '天干同為' + a : a + b + '同屬' + first);
 }
 
 function unionConditions(target, all, involved, isStem = false) {
