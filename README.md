@@ -4,7 +4,7 @@
 
 **Explore a Four Pillars chart and read the reasoning behind it in Traditional Chinese.**
 
-### [Open the live calculator →](https://myronlou.github.io/bazi-project/)
+### [Open the website](https://myronlou.github.io/bazi-project/)
 
 No installation or sign-in is needed. Your browser calculates the chart on your device.
 

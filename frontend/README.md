@@ -1,6 +1,6 @@
 # BaZi · React interface
 
-[Open the live site](https://myronlou.github.io/bazi-project/) · [Run locally](../README.md#run-locally) · [繁體中文使用說明](../README.zh-Hant.md#在電腦上執行) · [License](../LICENSE)
+[Open the website](https://myronlou.github.io/bazi-project/) · [Run locally](../README.md#run-locally) · [繁體中文使用說明](../README.zh-Hant.md#在電腦上執行) · [License](../LICENSE)
 
 Use the project root for setup, testing and builds. The standard build uses the Express API. The GitHub Pages build (`npm run build:pages`) runs the [same calculator](../backend/calculator.js) inside the browser.
 

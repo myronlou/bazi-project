@@ -4,7 +4,7 @@
 
 **先看四柱命盤，再用生活例子了解自己的做事方式。每段解讀都可以展開查看依據。**
 
-### [開啟網站，立即排盤 →](https://myronlou.github.io/bazi-project/)
+### [開啟網站](https://myronlou.github.io/bazi-project/)
 
 毋須安裝或登入。排盤在你的瀏覽器內完成，出生資料不會上傳。
 
