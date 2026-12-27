@@ -4,6 +4,10 @@
 
 **先看四柱命盤，再用生活例子了解自己的做事方式。每段解讀都可以展開查看依據。**
 
+### [開啟網站，立即排盤 →](https://myronlou.github.io/bazi-project/)
+
+毋須安裝或登入。排盤在你的瀏覽器內完成，出生資料不會上傳。
+
 [English](README.md) · [在電腦上執行](#在電腦上執行) · [試排一個命盤](#試排一個命盤) · [開發與測試](#開發與測試) · [引用與授權](#引用與授權)
 
 </div>
@@ -52,7 +56,10 @@ npm start
 
 請輸入出生地當時的鐘錶時間。系統會處理夏令時間。若時鐘調慢令同一時段出現兩次，網站會請你選擇第一次或第二次。日柱在當地午夜更換，月柱按節氣交接，流年在**立春**交接時更換。系統未作真太陽時校正。
 
-在本機執行時，瀏覽器會把出生資料送到自己電腦上的 `POST /api/bazi`，排盤服務在記憶體內處理資料。「補充近況」的選項只在瀏覽器內使用。公開截圖或回報問題時，請改用虛構資料。
+- **[網上版](https://myronlou.github.io/bazi-project/)**　GitHub Pages 提供網頁檔案，瀏覽器在你的裝置上處理時區及排盤，出生資料不會上傳。
+- **本機版**　瀏覽器把出生資料送到自己電腦上的 `POST /api/bazi`，排盤服務在記憶體內處理資料。
+
+兩個版本的「補充近況」選項都只在瀏覽器內使用。公開截圖或回報問題時，請改用虛構資料。
 
 八字屬於傳統命理，解讀只供自我觀察，預測能力未經科學證實。
 
@@ -63,6 +70,7 @@ npm start
 | `npm test` | 執行後端排盤測試及前端解讀與操作測試。 |
 | `npm run lint` | 用 ESLint 檢查前端程式碼。 |
 | `npm run build` | 重新建立 `frontend/build/` 內的網頁。 |
+| `npm run build:pages` | 在 `frontend/build-pages/` 建立可獨立運作的 GitHub Pages 網站。 |
 | `npm start` | 在本機同時啟動已建好的網頁及排盤服務。 |
 
 若希望修改前端時即時看到效果，先停止上面的服務。在兩個終端機視窗分別進入專案根目錄，執行 `node backend/server.js` 和 `npm --prefix frontend start`。React 預設使用 3000 連接埠，並將 API 請求轉往 5001。
@@ -70,12 +78,12 @@ npm start
 > [!CAUTION]
 > 只在可信任的網絡內使用開發伺服器。`react-scripts` 的建置及開發工具仍有未解決的 npm 安全警告，請勿直接開放到互聯網。一般使用時，從專案根目錄執行 `npm start`，網站與排盤服務只會在本機啟動。
 
-- [排盤與 API](backend/server.js) 處理時區、節氣、四柱和大運交接。
+- 網上版與[本機 API](backend/server.js) 共用[排盤程式](backend/calculator.js)，處理時區、節氣、四柱和大運交接。
 - [命盤介面](frontend/src/Chart.js) 和[五行對照](frontend/src/fiveElements.js) 負責命盤顯示、標色及歲運選擇。
 - [解讀規則](frontend/src/reading/) 根據命盤整理日常例子及進階依據。
 
 <details>
-<summary>常見問題</summary>
+<summary>本機版常見問題</summary>
 
 | 現象 | 處理方法 |
 | --- | --- |
@@ -83,9 +91,11 @@ npm start
 | 有畫面卻無法排盤 | 請用 `npm start` 啟動，然後用相同連接埠查看[時區清單](http://localhost:3000/api/timezones)。分開執行前後端時，也要檢查 5001 的服務。 |
 | 找不到已建好的網頁或看到舊版 | 在本說明檔所在的資料夾重新執行 `npm run setup`，再啟動網站。 |
 
-若要把網站放到伺服器上，除了靜態網頁，還要讓 `/api` 的請求送到 Express 排盤服務。
-
 </details>
+
+### 發佈到 GitHub Pages
+
+完成安裝後執行 `npm run build:pages`，再把 `frontend/build-pages/` 內的檔案連同 `.nojekyll` 發佈到 [`gh-pages` 分支](https://github.com/myronlou/bazi-project/tree/gh-pages)的根目錄。GitHub Pages 會從該分支更新網站。修改 `main` 後，需重新建置及發佈才會在網上版看到改動。
 
 ## 引用與授權
 

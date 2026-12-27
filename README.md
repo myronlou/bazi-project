@@ -4,6 +4,10 @@
 
 **Explore a Four Pillars chart and read the reasoning behind it in Traditional Chinese.**
 
+### [Open the live calculator →](https://myronlou.github.io/bazi-project/)
+
+No installation or sign-in is needed. Your browser calculates the chart on your device.
+
 [繁體中文](README.zh-Hant.md) · [Run locally](#run-locally) · [Try a chart](#try-a-chart) · [Development](#development) · [Credit and reuse](#credit-and-reuse)
 
 </div>
@@ -52,7 +56,10 @@ Use this fictional example to check the setup without entering anyone’s person
 
 Enter the local clock time at the birthplace. The calculator accounts for daylight saving time and asks which occurrence to use if a clock change repeated an hour. It uses local midnight for the day boundary, the solar terms for month boundaries and **立春** for the start of the year. It applies no true solar time adjustment.
 
-The browser sends birth details to `POST /api/bazi` on the local server. The app processes them in memory. Optional answers under **補充近況** stay in the browser. Use fictional data in public screenshots and bug reports.
+- **[GitHub Pages](https://myronlou.github.io/bazi-project/)** serves the site files. The browser handles time zones and chart calculations. The app never uploads your birth details.
+- **Local setup** sends birth details to `POST /api/bazi` on your own machine. The local server processes them in memory.
+
+Optional answers under **補充近況** stay in the browser in both versions. Use fictional data in public screenshots and bug reports.
 
 BaZi is a traditional interpretive practice. Treat the readings as prompts for reflection. They have no scientifically established predictive power.
 
@@ -63,6 +70,7 @@ BaZi is a traditional interpretive practice. Treat the readings as prompts for r
 | `npm test` | Run the Node.js calculation tests and React tests once. |
 | `npm run lint` | Check the React source with ESLint. |
 | `npm run build` | Rebuild the browser files in `frontend/build/`. |
+| `npm run build:pages` | Build the standalone GitHub Pages site in `frontend/build-pages/`. |
 | `npm start` | Serve the built app and API on the local machine. |
 
 For live editing, stop the combined server first. Run `node backend/server.js` in one terminal and `npm --prefix frontend start` in another, both from the project root. React starts on port 3000 and proxies API calls to port 5001.
@@ -70,12 +78,12 @@ For live editing, stop the combined server first. Run `node backend/server.js` i
 > [!CAUTION]
 > Use the development servers only on a trusted network. The legacy `react-scripts` build and development tools have unresolved npm advisories. Keep them off the public internet. The root `npm start` command serves the built files and API on localhost.
 
-- [Calendar and API](backend/server.js) handle time zones, solar terms, pillars and cycle boundaries.
+- The [shared calculator](backend/calculator.js) handles time zones, solar terms, pillars and cycle boundaries for both the browser and the [local API](backend/server.js).
 - [Chart](frontend/src/Chart.js) and [element mapping](frontend/src/fiveElements.js) control the table, color key and period selectors.
 - [Reading rules](frontend/src/reading/) turn the chart into explanations and optional detail.
 
 <details>
-<summary>Troubleshooting</summary>
+<summary>Local troubleshooting</summary>
 
 | Symptom | What to do |
 | --- | --- |
@@ -83,9 +91,11 @@ For live editing, stop the combined server first. Run `node backend/server.js` i
 | The page loads but cannot calculate | Open the site through `npm start`. Visit [the time zone endpoint](http://localhost:3000/api/timezones) on the same port and check for a list of zones. In live editing mode, check port 5001 too. |
 | The build is missing or stale | From the folder containing this README, run `npm run setup` and start again. |
 
-A static file host alone cannot answer the calculation requests. Any hosted installation also needs the Express API under `/api`.
-
 </details>
+
+### Publishing on GitHub Pages
+
+After setup, run `npm run build:pages`. Publish the contents of `frontend/build-pages/`, including `.nojekyll`, at the root of the [`gh-pages` branch](https://github.com/myronlou/bazi-project/tree/gh-pages). GitHub Pages deploys that branch. Changes on `main` require a new build and publication.
 
 ## Credit and reuse
 

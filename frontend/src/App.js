@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import axios from 'axios';
+import { getChart, inBrowser, loadTimezones } from './chartClient';
 import { Alert, Autocomplete, Button, CircularProgress, MenuItem, TextField, ThemeProvider, createTheme } from '@mui/material';
 import Chart from './Chart';
 import './App.css';
@@ -24,7 +24,7 @@ function TimeZone({ value, onChange }) {
   const load = async () => {
     if (options !== defaultZones) return;
     try {
-      const { data } = await axios.get('/api/timezones');
+      const data = await loadTimezones();
       setOptions([...new Set([...Object.keys(zones), ...data])]);
     } catch {
       // Built-in IANA zones remain searchable while the server is unavailable.
@@ -72,14 +72,19 @@ function BirthForm({ birth, onResult, onCancel }) {
     setLoading(true);
     setError(null);
     try {
-      const { data } = await axios.post('/api/bazi', {
+      const data = await getChart({
         birthdate: form.date, birthtime: form.time, gender: form.gender, timezone: form.timezone, occurrence: form.occurrence
       });
       if (data.success) onResult(data);
-      else setError(data.message || '無法排盤，請核對出生資料。');
+      else {
+        setOffsets(data.offsets);
+        setError(data.message || '無法排盤，請核對出生資料。');
+      }
     } catch (err) {
       setOffsets(err.response?.data?.offsets);
-      setError(err.response?.data?.message || '無法連接排盤服務，請稍後再試。');
+      setError(err.response?.data?.message || (inBrowser
+        ? '暫時無法在瀏覽器內排盤，請重新載入網頁再試。'
+        : '無法連接排盤服務，請稍後再試。'));
     } finally {
       setLoading(false);
     }
@@ -102,6 +107,7 @@ function BirthForm({ birth, onResult, onCancel }) {
         <TimeZone value={form.timezone} onChange={value => update('timezone', value)} />
       </div>
       <p className="fine muted">使用出生地當時的鐘錶時間，按當地夏令時間排盤。時區可輸入英文城市名稱搜尋。</p>
+      {inBrowser && <p className="fine muted">排盤在你的瀏覽器內完成，出生資料不會上傳。</p>}
       {offsets && <TextField fullWidth select label="重複時段" value={form.occurrence || ''} required
         onChange={e => { setForm({ ...form, occurrence: e.target.value }); setError(null); }}>
         <MenuItem value="earlier">第一次 · UTC{offsets[0]}</MenuItem>

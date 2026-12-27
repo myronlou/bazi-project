@@ -9,6 +9,7 @@
     "setup": "npm --prefix backend ci && npm --prefix frontend ci && npm run build",
     "start": "node backend/serve.js",
     "build": "npm --prefix frontend run build",
+    "build:pages": "node scripts/build-pages.js",
     "lint": "npm --prefix frontend run lint",
     "test": "npm --prefix backend test && npm --prefix frontend test -- --watchAll=false --runInBand"
   }
