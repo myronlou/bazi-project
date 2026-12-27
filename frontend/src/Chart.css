@@ -1,0 +1,143 @@
+.page .chart-drawer { border: 0; }
+.page .chart-drawer > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  padding: 7px 0;
+}
+.chart-drawer .report-heading { flex: 1; }
+.chart-drawer > summary::-webkit-details-marker { display: none; }
+.chart-drawer > summary::after { content: "展開 ＋"; font-weight: 400; font-size: 14px; color: var(--muted); }
+.chart-drawer[open] > summary::after { content: "收起 －"; }
+@media (max-width: 490px) {
+  .page.report { padding-top: 14px; }
+  .report .page-title { margin-bottom: 10px; }
+  .report .page-title h1 { font-size: 22px; }
+  .report .page-title p { font-size: 12px; }
+}
+.chart .section-title { flex-wrap: wrap; margin-bottom: 8px; }
+.chart .section-title a { font-size: 14px; padding: 4px 0; }
+.page .chart p { margin: 8px 0 0; }
+
+/* Reserve the brighter shades for the large natal characters. */
+.chart [data-element="木"] { --small: #008133; --large: #008e31; }
+.chart [data-element="火"] { --small: #de091b; --large: #ec1018; }
+.chart [data-element="土"] { --small: #913607; --large: #9a410f; }
+.chart [data-element="金"] { --small: #936800; --large: #ae7e00; }
+.chart [data-element="水"] { --small: #005dee; --large: #0063fa; }
+.element-key [data-element], .hidden-row [data-natal] [data-element] { color: var(--small); font-weight: 700; }
+.characters [data-natal] [data-element] { color: var(--large); }
+.page .element-key { border: 0; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.page .element-key summary { padding-block: 4px; color: inherit; font-weight: 400; }
+.element-key summary b { margin-left: 14px; font-size: 16px; }
+.element-key[open] summary b { display: none; }
+.page .element-key table { max-width: 510px; color: var(--ink); text-align: center; }
+.element-key :is(th, td) { padding: 3px 0; }
+.element-key th:first-child { text-align: left; font-weight: 500; }
+.element-key[open] { margin-bottom: 14px; }
+
+.table-scroll { overflow-x: auto; }
+.pillars { min-width: 410px; table-layout: fixed; text-align: center; }
+.pillars th, .pillars td { font-size: 14px; padding: 4px 0; }
+.pillars thead th { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.pillars tr > th:first-child { color: var(--muted); width: 8%; font-weight: 500; }
+.pillars th[scope="row"] { font-size: 13px; }
+.pillars :is(td, th):nth-child(3) { background-color: var(--wash); }
+.pillars :is(td, th):nth-child(6) { border-left: 1px solid var(--line); }
+.pillars .characters td { font-weight: 700; font-size: 28px; line-height: 1.1; }
+.pillars .hidden-row > * {
+  color: var(--muted);
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+.hidden-stem { display: block; font-size: 14px; }
+.cycles { margin-top: 12px; font-variant-numeric: tabular-nums; }
+.cycles section { padding: 10px 0 6px; border-top: 1px solid var(--line); }
+.cycles header { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.cycles h3 { font-size: 19px; }
+.cycles button { font: inherit; background: transparent; color: inherit; border: none; cursor: pointer; }
+.cycles header button { color: var(--muted); font-size: 14px; padding: 4px; line-height: 1.7; }
+.cycles header button:first-of-type { margin-left: auto; }
+.cycles header button:hover, .cycles header button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.period-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+}
+.period-grid button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1px 5px;
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 6px 0;
+  border-radius: 4px;
+}
+.period-grid button > span { color: var(--muted); }
+.period-grid button > span:first-child { flex-basis: 100%; }
+.period-grid button b { font: 600 18px/1.4 var(--serif); }
+.period-grid button:hover { background: var(--wash); }
+.period-grid button[aria-current] > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.period-grid button[aria-pressed="true"] { background: var(--ink); color: white; }
+.period-grid button[aria-pressed="true"] > span { color: inherit; }
+@media (min-width: 860px) {
+  .period-grid:has(> :nth-child(11):last-child) { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+}
+.period-info {
+  display: flex;
+  gap: 2px 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 8px 0 5px;
+}
+.period-info strong { color: var(--ink); font-weight: 500; }
+.period-info .hidden-stem { display: inline-block; margin-right: 12px; }
+.page .timing { border: none; font-size: 14px; color: var(--muted); }
+.page .timing summary { color: inherit; font-weight: normal; padding: 3px 0; }
+.all-years .period-god { display: none; }
+.all-years button { padding-block: 3px; gap: 0; }
+.all-years button b { font-size: 15px; }
+.all-years button > span:first-child { font-size: 12px; }
+
+@media (max-width: 810px) {
+  .period-grid:not(.all-years) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .period-grid:not(.all-years) button:not(:nth-child(5n+1)) { border-left: 1px solid var(--line); }
+  .period-grid button { padding-block: 4px; }
+  .period-grid button b { font-size: 16px; }
+  .period-info { gap: 0 10px; }
+}
+@media (max-width: 680px) {
+  .cycles header { gap: 8px; }
+  .cycles header button { padding: 6px 2px; }
+  .cycles section { padding-top: 6px; }
+  .period-grid button { column-gap: 3px; font-size: 12px; }
+  .period-info, .period-info .hidden-stem { font-size: 13px; }
+  .period-info > span:last-child { flex-basis: 100%; }
+  .all-years { gap: 2px; }
+  .all-years button > span:first-child { font-size: 11px; }
+  .all-years button b { font-size: 14px; }
+  .page .chart .fine { font-size: 12px; }
+  .pillars { min-width: 292px; }
+  .pillars tr > th:first-child { width: 10%; }
+  .pillars thead th:nth-last-child(-n+2) { width: 17%; }
+  .pillars th, .pillars th[scope="row"] { font-size: 12px; }
+  .pillars .characters td { font-size: 26px; }
+  .pillars .hidden-stem { font-size: 12px; word-spacing: -2px; line-height: 1.85; white-space: nowrap; }
+  .pillars :is(th, td) + :is(th, td) { border-left: 1px solid var(--line); }
+}
+@media (max-width: 365px) {
+  .period-grid .period-god { display: none; }
+  .all-years { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .all-years button > span:first-child { flex-basis: auto; }
+  .all-years button b { font-size: 13px; }
+}

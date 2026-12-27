@@ -1,0 +1,134 @@
+.page :is(section, [id]) { scroll-margin-top: 72px; }
+.reading-links {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 5px 0;
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+  margin: 0 0 var(--gap);
+}
+.reading-links a { text-align: center; text-decoration: none; padding: 7px 0; font-weight: 600; }
+.reading-links a + a { border-left: 1px solid var(--line); }
+
+.page .portrait { padding: 2px 0 var(--gap); }
+.portrait h2 { font: inherit; font-weight: 500; font-size: 16px; color: var(--muted); }
+.portrait h3 { margin-top: 6px; font-size: clamp(23px, 3vw, 29px); }
+.portrait h3 span { display: inline-block; max-width: 100%; }
+.page .portrait p { margin: 12px 0 0; font-size: clamp(16px, 2vw, 17px); line-height: 1.95; }
+
+.annuals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 5vw, 56px);
+  margin-bottom: var(--gap);
+  align-items: start;
+}
+.forecast {
+  padding: 22px 0;
+  border-top: 1px solid var(--ink);
+}
+.annuals .forecast { margin: 0; min-width: 0; }
+@supports (grid-template-rows: subgrid) {
+  .annuals { row-gap: 0; align-items: stretch; }
+  .annuals .forecast { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+}
+.forecast h2 {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--ink);
+  letter-spacing: .04em;
+}
+.forecast h2 span { font: 600 18px/1.35 var(--serif); letter-spacing: .02em; }
+.dates { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.forecast-intro h3 { margin-top: 16px; font-size: 20px; }
+.page .forecast-intro > p { margin: 6px 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
+.forecast-intro { padding-bottom: 12px; }
+.forecast .topic { padding: 16px 0; border-top: 1px solid var(--line); }
+.forecast .topic:last-child { padding-bottom: 0; }
+.topic h3 { font-size: 19px; }
+.topic p { margin: 6px 0 10px; font-size: 16px; }
+.page details.reason { border: 0; color: var(--muted); line-height: 1.75; }
+.page .reason summary { padding: 4px 0; font-size: 14px; font-weight: 400; color: var(--muted); }
+.page .reason p { margin: 4px 0 8px; font-size: 14px; line-height: 1.8; }
+.portrait .reason { margin-top: 6px; }
+.page .cooperation { padding: 0; margin: 0; border: 0; }
+.page .cooperation > summary, .page .portrait > .why > summary { padding: 7px 0; font-size: 15px; font-weight: 500; }
+.page .cooperation > p { margin: 4px 0; font-size: 15px; }
+.page .portrait .takeaways { padding: 12px 0; border-block: 1px solid var(--line); font-size: 16px; }
+.page .portrait .takeaways div:first-child { margin: 0; }
+.page .background { margin-top: 20px; border-block: 1px solid var(--line); }
+.page .background > p, .page .portrait > .fine { margin: 0 0 10px; font-size: 14px; }
+.background-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(148px, 1fr)); gap: 12px; }
+.background select { display: block; width: 100%; padding: 6px; font: inherit; background: white; color: inherit; border: 1px solid #aaa; border-radius: 4px; }
+.background select:disabled { opacity: .55; }
+.background-actions { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+.background-actions input { accent-color: var(--ink); }
+.background-actions button { font: inherit; font-size: 14px; padding: 4px; background: none; border: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.background-actions button:disabled { color: var(--muted); cursor: default; }
+.forecast-more { grid-column: 1 / -1; align-self: start; }
+.page .why details { border-top: 1px solid var(--line); }
+.page .why details > summary { padding: 8px 0; color: var(--ink); }
+.page .forecast .turning-point { margin-top: 14px; font-size: 15px; border-top: 1px solid var(--line); padding-top: 14px; }
+.turning-point h3 { margin: 6px 0; font-size: 18px; }
+.page .takeaways { margin: 12px 0; font-size: 15px; line-height: 1.75; }
+.takeaways div { display: grid; grid-template-columns: 3.6em minmax(0,1fr); margin-top: 5px; }
+.takeaways dt { font-weight: 600; }
+.page .why[open] { background: var(--wash); padding: 8px 14px; margin: 8px 0; }
+.page .why b, .page .conditions b { color: var(--ink); }
+.page .conditions { margin: 12px 0 4px; font-size: 14px; line-height: 1.75; }
+.page .conditions p { margin: 4px 0 8px; font-size: inherit; }
+.page .conditions summary { padding: 6px 0; font-size: 14px; font-weight: 500; color: var(--ink); }
+.conditions .candidates { margin-top: 12px; }
+.page .portrait .why p { font-size: 14px; line-height: 1.8; margin: 5px 0 10px; }
+.page .turning-point p { margin: 5px 0 10px; }
+.milestones { grid-column: 1 / -1; margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+.page .milestones h3 { font-size: 18px; }
+.page .milestones p { margin: 7px 0; }
+.milestones span { white-space: nowrap; }
+.long-term header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+.long-term { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); }
+.long-term .forecast-intro { grid-column: 1 / -1; }
+.long-term .topic { padding-bottom: 0; }
+
+@media (max-width: 760px) {
+  .reading-links a { font-size: 14px; padding-block: 8px; }
+  .annuals { grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+  .annuals .forecast, .long-term { display: block; grid-row: auto; }
+  .page .portrait p { line-height: 1.75; margin-top: 7px; }
+  .page .portrait h3 { font-size: 22px; }
+  .page .portrait .takeaways { font-size: 15px; line-height: 1.65; padding: 10px 0; }
+  .page .portrait .takeaways div { grid-template-columns: 3.5em minmax(0,1fr); }
+  .page .portrait .reason { margin-top: 0; }
+  .reading-links { margin-bottom: 10px; padding: 2px 0; }
+  .page .background { margin-top: 8px; }
+  .forecast .dates { font-size: 13px; }
+  .long-term h2 { width: 100%; }
+  .long-term .topic:not(:last-child) { padding-bottom: 16px; }
+}
+
+@media (max-width: 415px) {
+  .reading-links a { font-size: 13px; }
+  .forecast h2 { font-size: 19px; }
+  .forecast h2 span { font-size: 16px; }
+  .page .takeaways { font-size: 15px; }
+  .forecast .dates { font-size: 12px; }
+}
+
+@media (max-width: 360px) {
+  .page .portrait h3 { font-size: 20px; }
+  .page .portrait > p { font-size: 15px; }
+  .page .portrait .takeaways { font-size: 14px; }
+}
+
+/* Small landscape windows and older phones still show a complete next step. */
+@media (max-width: 445px) and (max-height: 680px) {
+  .portrait { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .page .portrait > .takeaways { grid-row: 3; margin: 9px 0 5px; padding: 8px 0; }
+  .page .portrait .example { margin-bottom: 8px; }
+  .page .portrait h3 { font-size: 20px; }
+}

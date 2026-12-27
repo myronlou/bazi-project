@@ -1,0 +1,95 @@
+.basis { color: var(--muted); font-size: 14px; }
+.page .highlight {
+  background: var(--wash);
+  padding: 14px 18px;
+  margin: 20px 0;
+  border-left: 3px solid var(--line);
+}
+.highlight strong { display: block; color: var(--ink); }
+.page .highlight p, .page .life-grid p { margin: 4px 0 0; }
+.god-selector {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+.god-family { display: grid; gap: 7px; text-align: center; min-width: 0; }
+.god-family > strong { font-size: 14px; color: var(--muted); align-self: center; }
+.god-selector button {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 10px 2px;
+  line-height: 1.6;
+}
+.god-selector b { font: bold 19px var(--serif); margin-right: 5px; }
+.god-selector small { display: block; color: var(--muted); }
+.god-selector button:hover { border-color: var(--ink); }
+.god-selector button[aria-pressed="true"] { background: var(--ink); color: white; }
+.god-selector button[aria-pressed="true"] small { color: white; }
+.god-profile { padding: 20px; border-radius: 10px; border: 1px solid var(--line); }
+.page .god-profile h4 { margin: 0; font-size: 22px; }
+.god-places, .god-traits, .period-gods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+}
+.god-places > div, .period-gods > div {
+  padding: 9px 13px;
+  background: var(--wash);
+  border-radius: 6px;
+  font-size: 15px;
+}
+.god-places dt, .god-traits strong, .period-gods strong { color: var(--ink); font-weight: 600; }
+.god-traits { margin-top: 16px; }
+.god-traits > div:last-child strong { color: var(--muted); }
+.page .god-traits p, .page .god-pair p { margin: 3px 0 12px; }
+.god-pair { border-top: 1px solid var(--line); padding-top: 12px; }
+.god-pair strong { font: bold 18px var(--serif); color: var(--ink); }
+.period-gods small { display: block; color: var(--muted); font-size: 14px; }
+.period-gods dt strong { margin-left: 6px; }
+.life-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 34px; margin: 28px 0 36px; }
+.page .life-grid h4 { margin: 0 0 4px; }
+.life-grid > div { border-top: 1px solid var(--line); padding-top: 16px; }
+.evidence dl { padding-bottom: 16px; }
+.evidence dl > div { display: grid; grid-template-columns: 30% 1fr; gap: 8px; padding: 12px; font-size: 15px; }
+.evidence dl > div:nth-child(odd) { background: var(--wash); }
+.evidence dt { color: var(--muted); }
+.evidence dd p { margin: 3px 0; }
+.elements { text-align: left; font-size: 15px; }
+.elements :is(th, td) { padding: 8px; border-bottom: 1px solid var(--line); }
+.elements th { white-space: nowrap; }
+.elements thead { background: var(--wash); }
+.chapter { margin-top: 28px; padding-top: 26px; border-top: 2px solid var(--line); }
+.year-picker { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin: 18px 0 24px; }
+.year-picker button {
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 0;
+}
+.year-picker b { display: block; font: bold 19px/1.5 var(--serif); }
+.year-picker button:hover { border-color: var(--ink); }
+.year-picker button[aria-pressed="true"] { color: white; background: var(--ink); border-color: var(--ink); }
+.page .lead { font-size: 18px; }
+@media (max-width: 850px) {
+  .year-picker { grid-template-columns: repeat(5, 1fr); }
+}
+@media (max-width: 680px) {
+  .god-selector { grid-template-columns: 1fr; gap: 5px; }
+  .god-family { grid-template-columns: 42px repeat(2, minmax(0, 1fr)); }
+  .god-selector button { font-size: 13px; }
+  .god-selector b { font-size: 17px; }
+  .god-selector small { font-size: 13px; }
+  .god-profile { padding: 14px; }
+  .god-traits, .god-places, .period-gods { grid-template-columns: 1fr; }
+  .life-grid, .evidence dl > div { grid-template-columns: 1fr; gap: 12px; }
+  .elements :is(th, td) { padding: 6px 3px; font-size: 13px; }
+}

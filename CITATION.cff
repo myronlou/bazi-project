@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please credit @myronlou when citing BaZi Project. See LICENSE for how to attribute shared text and adaptations."
+type: software
+title: "BaZi Project · 八字性格與運勢"
+authors:
+  - name: "@myronlou"
+repository-code: "https://github.com/myronlou/bazi-project"
+url: "https://github.com/myronlou/bazi-project"
+abstract: "A Four Pillars calculator and interactive guide to traditional BaZi readings in Traditional Chinese."

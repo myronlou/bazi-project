@@ -1,0 +1,132 @@
+:root {
+  --ink: #222;
+  --muted: #656565;
+  --wash: #f5f5f5;
+  --paper: #fff;
+  --line: #dfdfdf;
+  --serif: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+  --gutter: clamp(20px, 3.5vw, 34px);
+  --gap: clamp(14px, 2.3vw, 22px);
+}
+
+body {
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+.page, .page * { box-sizing: border-box; }
+.page {
+  width: min(960px, 92%);
+  margin: auto;
+  padding: clamp(24px, 4vw, 44px) 0 56px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+.page :is(section, [id]) { scroll-margin-top: 24px; }
+.page :is(h1, h2, h3, h4, h5, p, dl, dd) { margin: 0; }
+.page :is(h1, h2, h3, h4, h5) { font-family: var(--serif); line-height: 1.45; text-wrap: balance; }
+.page h1 { font-size: clamp(24px, 4vw, 33px); letter-spacing: .06em; outline: none; }
+.page h2 { font-size: clamp(21px, 3vw, 25px); }
+.page h3 { font-size: clamp(20px, 2.7vw, 24px); }
+.page h4 { color: var(--ink); font-size: 20px; margin-top: 20px; }
+.page h5 { font-size: 18px; margin-top: 21px; }
+.page p { margin: 8px 0 14px; text-wrap: pretty; }
+.page a { color: var(--ink); text-underline-offset: 5px; font-size: 15px; }
+.page .muted, .page footer { color: var(--muted); }
+.page .fine, .page footer { font-size: 14px; }
+.page-title, .section-title, .pending { display: flex; gap: 16px; align-items: center; }
+.page-title { margin-bottom: var(--gap); }
+.page-title p { margin: 2px 0 0; font-size: 15px; color: var(--muted); }
+.page-title .MuiButton-root { margin-left: auto; white-space: nowrap; padding: 7px 16px; }
+.section-title { justify-content: space-between; gap: 8px; }
+.panel { margin-bottom: var(--gap); }
+.welcome { width: min(540px, 90%); padding-top: clamp(42px, 15vh, 160px); }
+.welcome .page-title { margin-bottom: 28px; }
+.welcome .page-title p { margin-top: 8px; text-wrap: balance; }
+.birth-form { border-top: 1px solid var(--line); padding-top: 22px; }
+.birth-form h2 { font-size: 18px; }
+.birth-fields {
+  margin: 25px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.birth-form .MuiAutocomplete-root { min-width: 0; }
+.birth-form .MuiFormControl-fullWidth { margin-bottom: 12px; }
+.birth-fields .MuiFormControl-fullWidth { margin-bottom: 0; }
+.birth-form .submit { width: 100%; font-size: 17px; padding: 12px 22px; gap: 8px; letter-spacing: .08em; }
+.birth-form .MuiInputBase-root { background: white; }
+.birth-form .MuiAlert-root, .page > .MuiAlert-root { margin-bottom: var(--gap); }
+.page table { border-spacing: 0; width: 100%; line-height: 1.6; }
+.page details { border-top: 1px solid var(--line); }
+.page summary { cursor: pointer; padding: 13px 0; color: var(--ink); font-weight: 600; }
+.page summary span { color: var(--muted); font-size: 14px; margin-left: 14px; font-weight: 400; }
+.page summary:hover, .page a:hover { color: var(--muted); }
+.page .report-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: .06em;
+}
+.page .report-heading span {
+  margin: 0;
+  color: var(--muted);
+  font: 500 15px/1 sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.report-heading::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid currentColor;
+}
+.page #reading-title { margin: var(--gap) 0 14px; }
+.page .chart-drawer[open] + #reading-title { margin-top: clamp(32px, 5vw, 52px); }
+.references h2 { margin-bottom: 14px; font-size: 20px; }
+.page .references { padding-block: 18px 8px; }
+.pending { padding: 22px 0; }
+.reference[open] { padding-bottom: 22px; }
+.page .reference > summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  list-style: none;
+}
+.page .reference > summary::-webkit-details-marker { display: none; }
+.page .reference > summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+.page .reference[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.page footer { text-align: center; }
+.page .credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 14px;
+  margin-top: 8px;
+}
+.page .credit a { font-size: inherit; text-underline-offset: 3px; }
+
+@media (max-width: 680px) {
+  .page-title { gap: 10px; }
+  .page-title .MuiButton-root { flex-shrink: 0; padding: 5px 9px; font-size: 14px; }
+  .page-title p { font-size: 13px; }
+  .welcome .page-title p { font-size: 14px; }
+  .birth-fields { gap: 18px 10px; }
+  .birth-form .MuiInputBase-root { font-size: 15px; }
+  .birth-form input { padding-inline: 8px; }
+  .page footer { text-align: left; }
+  .page .credit { justify-content: flex-start; }
+}
+@media (max-width: 490px) {
+  .birth-fields { grid-template-columns: minmax(0, 1fr); }
+  .welcome { padding-top: 5vh; }
+}
