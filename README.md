@@ -97,6 +97,8 @@ For live editing, stop the combined server first. Run `node backend/server.js` i
 
 After setup, run `npm run build:pages`. Publish the contents of `frontend/build-pages/`, including `.nojekyll`, at the root of the [`gh-pages` branch](https://github.com/myronlou/bazi-project/tree/gh-pages). GitHub Pages deploys that branch. Changes on `main` require a new build and publication.
 
+If you publish a fork, set `siteUrl` in [the Pages build script](scripts/build-pages.js) to your public HTTPS address, including its trailing slash. The build uses it for the canonical link, social previews and the [single-page sitemap](https://myronlou.github.io/bazi-project/sitemap.xml).
+
 ## Credit and reuse
 
 The [license](LICENSE) covers two kinds of work. Follow both sets of terms when distributing the complete project.

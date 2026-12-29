@@ -97,6 +97,8 @@ npm start
 
 完成安裝後執行 `npm run build:pages`，再把 `frontend/build-pages/` 內的檔案連同 `.nojekyll` 發佈到 [`gh-pages` 分支](https://github.com/myronlou/bazi-project/tree/gh-pages)的根目錄。GitHub Pages 會從該分支更新網站。修改 `main` 後，需重新建置及發佈才會在網上版看到改動。
 
+若要發佈自己的版本，請先把[建置腳本](scripts/build-pages.js)中的 `siteUrl` 改為你的公開 HTTPS 網址，並保留結尾的斜線。建置時會用這個網址產生標準網址、分享預覽及[網站地圖](https://myronlou.github.io/bazi-project/sitemap.xml)。
+
 ## 引用與授權
 
 [授權說明](LICENSE) 按內容分為兩部分。如一併發佈整個專案，兩部分的條款都適用。

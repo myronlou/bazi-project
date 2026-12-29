@@ -4,6 +4,7 @@ import axios from 'axios';
 import moment from '../../backend/node_modules/moment-timezone';
 import { calculateBazi } from '../../backend/server';
 import App from './App';
+import landing from './landing.json';
 
 jest.mock('axios', () => ({ post: jest.fn() }));
 
@@ -20,12 +21,16 @@ test('chart opens after calculation, personal context stays local, evidence open
   const scroll = jest.spyOn(window, 'scrollTo').mockImplementation(() => {});
   render(<App />);
   checkAttribution();
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(landing.heading);
+  expect(screen.getByText(landing.intro)).toBeVisible();
   expect(screen.queryByText('八字命盤')).not.toBeInTheDocument();
   expect(screen.queryByText('個人解讀')).not.toBeInTheDocument();
   fireEvent.change(screen.getByLabelText(/出生日期/), { target: { value: '19/01/1991' } });
   fireEvent.change(screen.getByLabelText(/出生時間/), { target: { value: '20:24' } });
   fireEvent.click(screen.getByRole('button', { name: '查看我的解讀' }));
   const portrait = await screen.findByRole('heading', { name: '我是怎樣的人？' });
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('我的八字解讀');
+  expect(screen.queryByText(landing.intro)).not.toBeInTheDocument();
   checkAttribution();
   const drawer = screen.getByText('八字命盤');
   const reading = screen.getByRole('heading', { name: '個人解讀' });

@@ -3,6 +3,7 @@ import { getChart, inBrowser, loadTimezones } from './chartClient';
 import { Alert, Autocomplete, Button, CircularProgress, MenuItem, TextField, ThemeProvider, createTheme } from '@mui/material';
 import BirthDateField, { birthDateISO, displayDate } from './BirthDateField';
 import Chart from './Chart';
+import landing from './landing.json';
 import './App.css';
 
 const zones = {
@@ -214,11 +215,11 @@ function App() {
       <main className={showReading ? 'page report' : 'page welcome'}>
         <header className="page-title">
           <div>
-            <h1 ref={heading} tabIndex={-1}>{showReading ? '我的八字解讀' : '八字性格與運勢'}</h1>
+            <h1 ref={heading} tabIndex={-1}>{showReading ? '我的八字解讀' : landing.heading}</h1>
             {showReading ? (
               <p>{displayDate(birth.date)}　{birth.time} · {zoneName(birth.timezone)}{birth.occurrence && birth.offset && '（UTC' + birth.offset + '）'} · {birth.gender === 'male' ? '男' : '女'}</p>
             ) : (
-              <p>看看你怎樣做決定、和人相處，還有今明兩年和往後十年的機會。</p>
+              <p>{landing.intro}</p>
             )}
           </div>
           {showReading && <Button variant="outlined" onClick={() => setEditing(true)}>修改資料</Button>}
